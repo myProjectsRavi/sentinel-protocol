@@ -84,7 +84,7 @@ class SemanticScanner {
 
     this.pipelinePromise = (async () => {
       fs.mkdirSync(this.cacheDir, { recursive: true });
-      const mod = await import('@xenova/transformers');
+      const mod = await import('@huggingface/transformers');
       const { pipeline, env } = mod;
 
       if (env) {
@@ -95,7 +95,7 @@ class SemanticScanner {
       }
 
       return pipeline('token-classification', this.modelId, {
-        quantized: true,
+        dtype: 'q8',
       });
     })();
 
