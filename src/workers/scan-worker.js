@@ -73,7 +73,7 @@ async function getEmbedder(options = {}) {
 
   const loading = (async () => {
     fs.mkdirSync(cacheDir, { recursive: true });
-    const mod = await import('@xenova/transformers');
+    const mod = await import('@huggingface/transformers');
     const { pipeline, env } = mod;
     if (env) {
       env.allowRemoteModels = true;
@@ -82,7 +82,7 @@ async function getEmbedder(options = {}) {
       env.localModelPath = cacheDir;
     }
     const extractor = await pipeline('feature-extraction', modelId, {
-      quantized: true,
+      dtype: 'q8',
     });
     return async (text) => {
       const output = await extractor(text, {

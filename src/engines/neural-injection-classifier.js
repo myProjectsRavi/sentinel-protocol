@@ -126,7 +126,7 @@ class NeuralInjectionClassifier {
 
     this.embedderPromise = (async () => {
       fs.mkdirSync(this.cacheDir, { recursive: true });
-      const mod = await import('@xenova/transformers');
+      const mod = await import('@huggingface/transformers');
       const { pipeline, env } = mod;
       if (env) {
         env.allowRemoteModels = true;
@@ -135,7 +135,7 @@ class NeuralInjectionClassifier {
         env.localModelPath = this.cacheDir;
       }
       const extractor = await pipeline('feature-extraction', this.modelId, {
-        quantized: true,
+        dtype: 'q8',
       });
       this.embedFn = async (text) => {
         const output = await extractor(text, {

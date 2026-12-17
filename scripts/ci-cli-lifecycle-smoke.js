@@ -128,6 +128,9 @@ async function main() {
     runChecked('npm', ['init', '--yes'], { cwd: appDir, env });
     runChecked('npm', ['install', '--no-audit', '--no-fund', tarballPath], { cwd: appDir, env });
 
+    // Consumer installs do not inherit Sentinel's root lockfile or npm overrides.
+    runChecked('npm', ['audit', '--omit=dev', '--audit-level=high'], { cwd: appDir, env });
+
     const installedBin = path.join(appDir, 'node_modules', '.bin', 'sentinel');
     if (!fs.existsSync(installedBin)) {
       throw new Error(`installed Sentinel npm bin missing: ${installedBin}`);

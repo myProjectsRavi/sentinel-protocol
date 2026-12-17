@@ -1,7 +1,7 @@
 'use strict';
 
 async function main() {
-  const transformers = await import('@xenova/transformers');
+  const transformers = await import('@huggingface/transformers');
   const { RawImage, pipeline, env } = transformers;
 
   if (typeof pipeline !== 'function') {

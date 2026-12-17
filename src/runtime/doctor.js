@@ -167,7 +167,7 @@ function runDoctorChecks(config, env = process.env) {
   if (semantic.enabled === true) {
     let hasDependency = true;
     try {
-      require.resolve('@xenova/transformers');
+      require.resolve('@huggingface/transformers');
     } catch {
       hasDependency = false;
     }
@@ -176,8 +176,8 @@ function runDoctorChecks(config, env = process.env) {
       id: 'semantic-scanner-dependency',
       status: hasDependency ? 'pass' : 'fail',
       message: hasDependency
-        ? 'Semantic scanner dependency (@xenova/transformers) is installed.'
-        : 'Semantic scanner is enabled but @xenova/transformers is missing. Install it to use semantic NER.',
+        ? 'Semantic scanner dependency (@huggingface/transformers) is installed.'
+        : 'Semantic scanner is enabled but @huggingface/transformers is missing. Install it to use semantic NER.',
     });
   }
 
@@ -193,7 +193,7 @@ function runDoctorChecks(config, env = process.env) {
 
     let hasDependency = true;
     try {
-      require.resolve('@xenova/transformers');
+      require.resolve('@huggingface/transformers');
     } catch {
       hasDependency = false;
     }
@@ -202,8 +202,8 @@ function runDoctorChecks(config, env = process.env) {
       id: 'semantic-cache-dependency',
       status: hasDependency ? 'pass' : 'fail',
       message: hasDependency
-        ? 'Semantic cache dependency (@xenova/transformers) is installed.'
-        : 'Semantic cache is enabled but @xenova/transformers is missing.',
+        ? 'Semantic cache dependency (@huggingface/transformers) is installed.'
+        : 'Semantic cache is enabled but @huggingface/transformers is missing.',
     });
 
     const embedTimeoutMs = Number(workerPool.embed_task_timeout_ms ?? workerPool.task_timeout_ms ?? 0);
@@ -229,7 +229,7 @@ function runDoctorChecks(config, env = process.env) {
 
     let hasDependency = true;
     try {
-      require.resolve('@xenova/transformers');
+      require.resolve('@huggingface/transformers');
     } catch {
       hasDependency = false;
     }
@@ -237,8 +237,8 @@ function runDoctorChecks(config, env = process.env) {
       id: 'intent-throttle-dependency',
       status: hasDependency ? 'pass' : 'fail',
       message: hasDependency
-        ? 'Intent throttle dependency (@xenova/transformers) is installed.'
-        : 'Intent throttle is enabled but @xenova/transformers is missing.',
+        ? 'Intent throttle dependency (@huggingface/transformers) is installed.'
+        : 'Intent throttle is enabled but @huggingface/transformers is missing.',
     });
 
     const embedTimeoutMs = Number(workerPool.embed_task_timeout_ms ?? workerPool.task_timeout_ms ?? 0);
@@ -264,7 +264,7 @@ function runDoctorChecks(config, env = process.env) {
 
     let hasDependency = true;
     try {
-      require.resolve('@xenova/transformers');
+      require.resolve('@huggingface/transformers');
     } catch {
       hasDependency = false;
     }
@@ -272,8 +272,8 @@ function runDoctorChecks(config, env = process.env) {
       id: 'intent-drift-dependency',
       status: hasDependency ? 'pass' : 'fail',
       message: hasDependency
-        ? 'Intent drift dependency (@xenova/transformers) is installed.'
-        : 'Intent drift is enabled but @xenova/transformers is missing.',
+        ? 'Intent drift dependency (@huggingface/transformers) is installed.'
+        : 'Intent drift is enabled but @huggingface/transformers is missing.',
     });
 
     const embedTimeoutMs = Number(workerPool.embed_task_timeout_ms ?? workerPool.task_timeout_ms ?? 0);
